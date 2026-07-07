@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash scripts/validate-sop.sh:*)",
+      "Bash(bash scripts/validate-all.sh:*)",
+      "Bash(bash scripts/check-bootstrap.sh:*)",
+      "Bash(bash scripts/check-action-sync.sh:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(ls:*)",
+      "Bash(grep:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash scripts/check-bootstrap.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

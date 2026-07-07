@@ -1,0 +1,32 @@
+# name は project-init が書換えるプレースホルダ
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# vetted-actions: project-init が生成時に使用してよいSHA固定actionの全リスト
+#   actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+#   actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+#   actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+#   actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+#   dtolnay/rust-toolchain@fa04a1451ff1842e2626ccb99004d0195b455a88 # master (stable)
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Placeholder
+        run: 'echo "TODO: /project-init で生成されます"'

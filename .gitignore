@@ -1,0 +1,8 @@
+.agents/scratchpad/*
+!.agents/scratchpad/.gitkeep
+.claude/settings.local.json
+.DS_Store
+
+# STACK-CONFIG:BEGIN
+# （/project-init がスタック固有の無視ルールをここに追記します）
+# STACK-CONFIG:END

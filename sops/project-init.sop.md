@@ -6,7 +6,8 @@ This SOP bootstraps a repository that was created from this Agent-SOP project te
 
 ## Parameters
 
-- **project_name** (optional, default: repository directory name): Human-readable project name used for the CI workflow name and reporting.
+- **project_name** (optional, default: repository directory name): Human-readable project name used for the CI workflow name, the `{{PROJECT_NAME}}` placeholder, and reporting.
+- **project_summary** (optional, default: ask in the Step 2 confirmation prompt): One-line description of what this project is for. Written once into the `{{PROJECT_SUMMARY}}` placeholder of CLAUDE.md and AGENTS.md.
 - **stack** (optional, default: auto-detect): Technology stack identifier. Must be one of: node-ts, python, go, rust, generic.
 - **ci_level** (optional, default: standard): CI strictness level. minimal runs lint only; standard runs lint, test, and build.
 - **mode** (optional, default: init): Execution mode. init is for first-time bootstrap; reconfigure is for changing the stack of an already-initialized repository.
@@ -37,6 +38,7 @@ Identify the project stack from manifest files at the repository root, unless th
 **Constraints:**
 - If the stack parameter was explicitly provided, You MUST skip detection and use the provided value
 - You MUST present the detected stack, the inferred package manager, and the full list of files that will be created or modified (`.github/workflows/ci.yml`, CLAUDE.md marker sections, .gitignore marker section, a new ADR, `.agents/bootstrap.json`) in a single confirmation prompt
+- If the `{{PROJECT_NAME}}` or `{{PROJECT_SUMMARY}}` placeholder is still present in CLAUDE.md and project_summary was not provided, You MUST ask for a one-line project summary in the same confirmation prompt, because an unfilled project description makes the repository's purpose unrecoverable from its documents weeks later
 - You MUST NOT modify any file before the user confirms the detection result, because acting on a wrong stack guess would write incorrect configuration across multiple files that the user would then have to untangle
 - If multiple stack manifests are detected, You MUST list all candidates in one prompt and ask the user to choose exactly one
 - If no stack manifest is detected, You MUST propose generic and offer the full list of stack identifiers (node-ts, python, go, rust, generic) in one prompt
@@ -60,7 +62,7 @@ Transfer the stack-specific content from `templates/stacks/<stack>/claude-md.md`
 
 **Constraints:**
 - You MUST replace only the content between each pair of STACK-CONFIG markers and keep the marker lines themselves intact
-- You MUST NOT modify any part of CLAUDE.md outside the marker sections, because the text outside the markers is stack-agnostic project policy that reconfiguration must never clobber
+- You MUST NOT modify any part of CLAUDE.md outside the marker sections, because the text outside the markers is stack-agnostic project policy that reconfiguration must never clobber. The single exception: if and only if the literal tokens `{{PROJECT_NAME}}` or `{{PROJECT_SUMMARY}}` are still present in CLAUDE.md or AGENTS.md, You MUST replace those tokens once with project_name and project_summary, and You MUST NOT touch those lines on any later run, because after the first replacement the line becomes human-maintained content
 - You MUST replace placeholder commands with the concrete commands of the detected package manager
 - Every command You write into CLAUDE.md MUST be executable as-is by copy-paste from the repository root, without editing or additional context
 - If a marker section is missing or malformed, You MUST follow the Troubleshooting guidance to restore it before writing content

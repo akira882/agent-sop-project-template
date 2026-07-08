@@ -1,18 +1,30 @@
 # agent-sop-project-template
 
+> ## 🔄 このプロジェクトに戻ってきた人は、これだけ
+>
+> 1. `cd <プロジェクトフォルダ>`
+> 2. `claude` と打つ
+> 3. 起動時に表示される「▶ 次の1アクション」に従う（表示は自動。何も思い出さなくてよい）
+
 - **Agent-SOP 準拠**: エージェントの作業手順を `sops/*.sop.md`（英語・機械可読）として同梱し、再現性のある開発運用を最初から組み込んだプロジェクトテンプレートです。
 - **スタック自己最適化**: 初期化時にスタック（node-ts / python / go / rust / generic）を自動判定・選択し、CLAUDE.md・.gitignore・CI をそのスタック向けに書き換えます。
 - **Claude Code 最適化**: スラッシュコマンド・`.agents/` 運用・コミット規約など、Claude Code での日常運用に必要な足回りを全部入りで提供します。
 
 ## クイックスタート（3手順）
 
-1. GitHub でこのリポジトリの **Use this template** からリポジトリを作成する
+1. このテンプレートからリポジトリを作成し、ローカルに clone する（どちらか1つ）
 
-   ```
-   gh repo create my-project --template <owner>/agent-sop-project-template --private --clone
+   ```bash
+   # 方法A: コマンド1発（作成と clone を同時に行う）
+   gh repo create my-project --template akira882/agent-sop-project-template --private --clone
+   cd my-project
+
+   # 方法B: GitHub の Web UI で「Use this template」→ 作成後に clone
+   git clone https://github.com/<owner>/my-project.git
+   cd my-project
    ```
 
-2. ローカルの clone 先で Claude Code を起動する
+2. clone したフォルダの中で Claude Code を起動する
 
    ```
    claude
@@ -25,6 +37,16 @@
    ```
 
 これだけで、スタック検出 → CLAUDE.md / .gitignore / CI の生成 → `.agents/bootstrap.json` の記録まで完了します。
+
+## 日常運用ループ（覚えることは実質ゼロ）
+
+| いつ | すること | 起きること |
+|---|---|---|
+| 作業を始める | `claude` と打つだけ | バナーが「前回の次の1アクション」「未push/未コミット」を自動表示する |
+| 作業中 | 普通に開発する | 重要な決定をしたらエージェントが `/adr-new` を案内する |
+| 作業を終える | エージェントの提案に「はい」と答える | `/session-close` が要約と「次の1アクション」を `.agents/summary/` に残す |
+
+`/session-close` を忘れても、次回起動時のバナーが「引き継ぎが N 日前のものです」と教えてくれます。
 
 ## 仕組み: 二層構造
 
@@ -96,6 +118,10 @@ claude mcp add agent-sops -- uvx strands-agents-sops mcp --sop-paths ./sops
 
 **Q. あとからスタックを変更したい**
 A. `.agents/bootstrap.json` が存在する状態で `/project-init` を実行すると再初期化は一旦停止して確認されるので、`mode: reconfigure` を指定して再実行してください。マーカー区間だけが安全に書き換えられます。
+
+   ```
+   /project-init mode=reconfigure stack=node-ts
+   ```
 
 **Q. SOP を自作したい**
 A. `sops/` に英語で `.sop.md` を追加し、`bash scripts/validate-sop.sh sops/<name>.sop.md` で仕様準拠を検証してください。

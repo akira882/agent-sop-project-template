@@ -15,3 +15,4 @@ ADR（Architecture Decision Record）は、プロジェクトの重要な技術�
 | 番号 | タイトル | ステータス |
 |---|---|---|
 | [0001](0001-adopt-agent-sop-template.md) | Agent-SOP準拠テンプレート採用 | 承認 |
+| [0002](0002-close-the-resume-loop.md) | 再開ループを閉じる — 読み戻し側の実装とスコープ境界の固定 | 承認 |

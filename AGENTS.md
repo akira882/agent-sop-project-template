@@ -2,7 +2,8 @@
 
 ## Project Overview
 
-**{{PROJECT_NAME}}** — (One or two sentences describing this project. The human owner replaces this manually; /project-init does not touch text outside marker sections.)
+**{{PROJECT_NAME}}** — {{PROJECT_SUMMARY}}
+<!-- The {{...}} placeholders on the line above are replaced exactly once by /project-init. After that, humans may edit the line freely. -->
 
 ## .agents/ Layout
 
